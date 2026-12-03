@@ -15,6 +15,7 @@ jobs:
       - run: docker build -t cash-navigator:ci .
       - name: Smoke test the container
         run: |
+          trap 'docker logs navigator || true' ERR
           docker run -d --name navigator -p 127.0.0.1:4173:4173 cash-navigator:ci
-          curl --fail --retry 10 --retry-connrefused http://127.0.0.1:4173/health/ready
+          curl --fail --retry 15 --retry-all-errors --retry-delay 1 --retry-max-time 30 http://127.0.0.1:4173/health/ready
           curl --fail http://127.0.0.1:4173/api/v1/projection
