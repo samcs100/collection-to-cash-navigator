@@ -1,0 +1,15 @@
+services:
+  navigator:
+    build: .
+    ports:
+      - "127.0.0.1:4173:4173"
+    environment:
+      SOURCE_MODE: fixture
+    volumes:
+      - reviews:/state
+    read_only: true
+    cap_drop: [ALL]
+    security_opt: [no-new-privileges:true]
+    restart: unless-stopped
+volumes:
+  reviews:
