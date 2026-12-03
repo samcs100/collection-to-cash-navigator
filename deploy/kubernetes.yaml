@@ -1,0 +1,58 @@
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  name: cash-navigator-state
+spec:
+  accessModes: [ReadWriteOnce]
+  resources:
+    requests:
+      storage: 1Gi
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: cash-navigator
+spec:
+  replicas: 1
+  strategy: {type: Recreate}
+  selector: {matchLabels: {app: cash-navigator}}
+  template:
+    metadata: {labels: {app: cash-navigator}}
+    spec:
+      automountServiceAccountToken: false
+      securityContext:
+        runAsNonRoot: true
+        runAsUser: 1000
+        runAsGroup: 1000
+        fsGroup: 1000
+        seccompProfile: {type: RuntimeDefault}
+      containers:
+        - name: navigator
+          image: cash-navigator:1.1.0
+          ports: [{name: http, containerPort: 4173}]
+          env:
+            - {name: SOURCE_MODE, value: fixture}
+            - {name: COOKIE_SECURE, value: "true"}
+          readinessProbe:
+            httpGet: {path: /health/ready, port: http}
+          livenessProbe:
+            httpGet: {path: /health/live, port: http}
+          securityContext:
+            allowPrivilegeEscalation: false
+            readOnlyRootFilesystem: true
+            capabilities: {drop: [ALL]}
+          resources:
+            requests: {cpu: 50m, memory: 64Mi}
+            limits: {cpu: 500m, memory: 192Mi}
+          volumeMounts: [{name: state, mountPath: /state}]
+      volumes:
+        - name: state
+          persistentVolumeClaim: {claimName: cash-navigator-state}
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: cash-navigator
+spec:
+  selector: {app: cash-navigator}
+  ports: [{name: http, port: 80, targetPort: http}]
