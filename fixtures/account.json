@@ -1,0 +1,29 @@
+{
+  "schemaVersion": 1,
+  "synthetic": true,
+  "batchId": "SYN-204",
+  "payload": {
+    "days": [
+      "Mon 30 Nov",
+      "Tue 1 Dec",
+      "Wed 2 Dec",
+      "Thu 3 Dec",
+      "Fri 4 Dec",
+      "Mon 7 Dec"
+    ],
+    "openingCents": 10000000,
+    "floorCents": 6000000,
+    "obligations": [
+      {
+        "day": 4,
+        "name": "Payroll",
+        "cents": 6000000
+      },
+      {
+        "day": 4,
+        "name": "Suppliers",
+        "cents": 2000000
+      }
+    ]
+  }
+}

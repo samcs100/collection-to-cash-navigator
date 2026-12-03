@@ -1,0 +1,106 @@
+{
+  "schemaVersion": 1,
+  "synthetic": true,
+  "batchId": "SYN-204",
+  "payload": [
+    {
+      "id": "EV-001",
+      "invoice": "INV-2401",
+      "type": "Settled",
+      "day": 1,
+      "time": "09:00",
+      "reason": "",
+      "currency": "EUR"
+    },
+    {
+      "id": "EV-002",
+      "invoice": "INV-2402",
+      "type": "Settled",
+      "day": 1,
+      "time": "09:04",
+      "reason": "",
+      "currency": "EUR"
+    },
+    {
+      "id": "EV-003",
+      "invoice": "INV-2409",
+      "type": "Settled",
+      "day": 1,
+      "time": "09:08",
+      "reason": "",
+      "currency": "EUR"
+    },
+    {
+      "id": "EV-004",
+      "invoice": "INV-2403",
+      "type": "Settled",
+      "day": 2,
+      "time": "08:40",
+      "reason": "",
+      "currency": "EUR"
+    },
+    {
+      "id": "EV-005",
+      "invoice": "INV-2404",
+      "type": "Settled",
+      "day": 2,
+      "time": "08:42",
+      "reason": "",
+      "currency": "EUR"
+    },
+    {
+      "id": "EV-006",
+      "invoice": "INV-2405",
+      "type": "Settled",
+      "day": 2,
+      "time": "08:44",
+      "reason": "",
+      "currency": "EUR"
+    },
+    {
+      "id": "EV-007",
+      "invoice": "INV-2407",
+      "type": "Rejected",
+      "day": 2,
+      "time": "09:12",
+      "reason": "FUNDS",
+      "currency": "EUR"
+    },
+    {
+      "id": "EV-008",
+      "invoice": "INV-2408",
+      "type": "Rejected",
+      "day": 2,
+      "time": "09:15",
+      "reason": "MANDATE",
+      "currency": "EUR"
+    },
+    {
+      "id": "EV-009",
+      "invoice": "INV-2409",
+      "type": "Returned",
+      "day": 2,
+      "time": "09:21",
+      "reason": "RETURN",
+      "currency": "EUR"
+    },
+    {
+      "id": "EV-010",
+      "invoice": "INV-2410",
+      "type": "Rejected",
+      "day": 2,
+      "time": "09:26",
+      "reason": "UNMAPPED",
+      "currency": "EUR"
+    },
+    {
+      "id": "EV-011",
+      "invoice": "INV-2406",
+      "type": "Settled",
+      "day": 3,
+      "time": "08:30",
+      "reason": "",
+      "currency": "EUR"
+    }
+  ]
+}

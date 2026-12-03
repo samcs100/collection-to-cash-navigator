@@ -1,0 +1,67 @@
+{
+  "schemaVersion": 1,
+  "synthetic": true,
+  "batchId": "SYN-204",
+  "payload": [
+    {
+      "id": "INV-2401",
+      "name": "North Quay Goods",
+      "cents": 800000,
+      "day": 1
+    },
+    {
+      "id": "INV-2402",
+      "name": "Fern Studio",
+      "cents": 600000,
+      "day": 1
+    },
+    {
+      "id": "INV-2403",
+      "name": "Orchard Works",
+      "cents": 550000,
+      "day": 2
+    },
+    {
+      "id": "INV-2404",
+      "name": "Harbour Paper",
+      "cents": 500000,
+      "day": 2
+    },
+    {
+      "id": "INV-2405",
+      "name": "Aster Supply",
+      "cents": 450000,
+      "day": 2
+    },
+    {
+      "id": "INV-2406",
+      "name": "Elm Trading",
+      "cents": 500000,
+      "day": 3
+    },
+    {
+      "id": "INV-2407",
+      "name": "Cobalt Supply",
+      "cents": 600000,
+      "day": 2
+    },
+    {
+      "id": "INV-2408",
+      "name": "Woven Atelier",
+      "cents": 400000,
+      "day": 2
+    },
+    {
+      "id": "INV-2409",
+      "name": "Canal Print",
+      "cents": 350000,
+      "day": 1
+    },
+    {
+      "id": "INV-2410",
+      "name": "Linden Market",
+      "cents": 250000,
+      "day": 2
+    }
+  ]
+}
